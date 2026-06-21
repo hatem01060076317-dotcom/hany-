@@ -1,0 +1,156 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+    font-family: 'Poppins', sans-serif;
+    background-color: #3c3838;
+    color: #fff;
+}
+.crud{
+    width: 80%;
+    margin: auto;
+    
+}
+.head{
+    
+    text-align: center;
+    margin: 10px 0; 
+}
+input[type="text"]{
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+input[type="number"]{
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+input[type="submit"]{
+    background-color: #3c3838;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+input[type="submit"]:hover{
+    background-color: #fff;
+    color: #3c3838;
+}
+input:focus{
+    outline: none;
+    border: 2px solid #3c3838;
+    background-color: #0fb142;
+    color: #ffffff;
+    scale: 1.05;
+    transition: all 0.3s ease-in-out;
+}
+.price input{
+    width: 18%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+#total{
+    padding: 5px;
+    border: none;
+    border-radius: 5px;
+    margin-bottom: 5px;
+    background-color: rgb(176, 14, 14);
+}
+#total::before{
+    content: "Total Price: ";
+    font-weight: bold;
+    color: #fff;
+}
+button{
+    background-color: #c10e0e;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+button:hover{
+    background-color: #860707;
+    color: #ffffff;
+    letter-spacing: 1px;
+    transition: all 0.3s ease-in-out;
+}
+.btnsearch{
+    background-color: #3c3838;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+.btnsearch:hover{
+    background-color: #fff;
+    color: #3c3838;
+    letter-spacing: 1px;
+    transition: all 0.3s ease-in-out;
+}
+.btnsearch button{
+    width: 40%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    margin-right: 20px;
+    margin-bottom: 10px;
+    justify-content: space-between;
+    
+}
+.space{
+    margin: 10px 0;
+    width: 20%;
+}
+table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+th, td{
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+th{
+    background-color: #3c3838;
+    color: #fff;
+}
+tr:nth-child(even){
+    background-color: #f2f2f2;
+    color: #3c3838;
+}
+tr:hover{
+    background-color: #ddd;
+    cursor: pointer;
+}
+tr:hover td{
+    background-color: #3c3838;
+    color: #fff;
+}
+td:hover{
+    background-color: #3c3838;
+    color: #fff;
+}
+td:hover::before{
+    font-weight: bold;
+    color: #091ba5;
+}
+td:hover::after{
+    font-weight: bold;
+    color: #091ba5;
+}

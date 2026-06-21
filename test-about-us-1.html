@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Medix | About Us - Trusted Medical Solutions</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #FFFFFF 0%, #F5F9FC 100%);
+            color: #1A2C3E;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* === CUSTOM COLOR PALETTE === */
+        :root {
+            --primary: #0A98B0;      /* Teal primary */
+            --primary-dark: #0F355A; /* Navy dark */
+            --primary-light: #3BB5CC; /* Lighter teal for gradients */
+            --white: #FFFFFF;
+            --accent-gold: #E6B422;   /* Soft gold accent */
+            --gray-light: #F8FAFE;
+            --gray-border: #E2EDF2;
+            --text-dark: #0F355A;
+            --text-muted: #4A627A;
+            --shadow-sm: 0 10px 30px -12px rgba(15, 53, 90, 0.08);
+            --shadow-md: 0 20px 35px -12px rgba(15, 53, 90, 0.15);
+            --shadow-glow: 0 0 30px rgba(10, 152, 176, 0.25);
+            --shadow-gold-glow: 0 0 25px rgba(230, 180, 34, 0.2);
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary-dark);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(10, 152, 176, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(10, 152, 176, 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 0 20px rgba(10, 152, 176, 0.4);
+            transform: translateY(-2px);
+            border-color: transparent;
+        }
+
+        /* ---------- NAVBAR with rounded corners ---------- */
+        .navbar {
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+            width: calc(100% - 40px);
+            max-width: 1400px;
+            margin: 0 auto;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            border: 1px solid rgba(10, 152, 176, 0.25);
+            padding: 8px 24px;
+            transition: 0.3s;
+            box-shadow: 0 8px 25px rgba(15, 53, 90, 0.08);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 8px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .logo h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            font-size: 0.7rem;
+            background: var(--primary-dark);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-dark);
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 0.95rem;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        .nav-cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white !important;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+        .nav-cta::after {
+            display: none;
+        }
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(10, 152, 176, 0.4);
+        }
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.6rem;
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        @media (max-width: 900px) {
+            .navbar {
+                top: 10px;
+                width: calc(100% - 20px);
+                border-radius: 40px;
+                padding: 8px 20px;
+            }
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+                padding: 20px 0 12px;
+                border-top: 1px solid rgba(10, 152, 176, 0.25);
+                margin-top: 10px;
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F2F7FC 50%, #E9F2F5 100%);
+            padding: 80px 0 70px;
+            border-bottom: 1px solid rgba(10, 152, 176, 0.2);
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-badge {
+            background: linear-gradient(135deg, rgba(10, 152, 176, 0.12), rgba(15, 53, 90, 0.05));
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 40px;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(10, 152, 176, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 550px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 32px;
+        }
+
+        .stat span {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 32px;
+            box-shadow: var(--shadow-glow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: floatImage 4s ease-in-out infinite;
+            border: 2px solid rgba(10, 152, 176, 0.3);
+        }
+        @keyframes floatImage {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        .hero-image img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 40px rgba(10, 152, 176, 0.4);
+        }
+
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .bg-light {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FBFD 100%);
+        }
+
+        /* About section */
+        .about-grid {
+            display: flex;
+            gap: 48px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1.2;
+        }
+
+        .about-info {
+            flex: 0.8;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 32px;
+            border-radius: 32px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(10, 152, 176, 0.25);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .about-info:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 40px -12px rgba(10, 152, 176, 0.3);
+            border-color: var(--primary);
+        }
+
+        .info-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 28px;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(10, 152, 176, 0.15), rgba(15, 53, 90, 0.1));
+            font-size: 1.6rem;
+            transition: 0.3s;
+            color: var(--primary);
+        }
+        .info-item:hover .info-icon {
+            transform: scale(1.1);
+            color: var(--primary-dark);
+        }
+
+        /* Service cards */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 32px 24px;
+            border-radius: 28px;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(10, 152, 176, 0.2);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 25px 40px -12px rgba(10, 152, 176, 0.3);
+        }
+
+        .service-icon {
+            font-size: 2.6rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.2rem;
+        }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+        }
+
+        .feature {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(10, 152, 176, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .feature::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(135deg, rgba(10,152,176,0.05), rgba(15,53,90,0.03));
+            transition: height 0.3s;
+            z-index: -1;
+        }
+        .feature:hover::after {
+            height: 100%;
+        }
+        .feature:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 30px -12px rgba(10, 152, 176, 0.25);
+        }
+        .feature i {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        /* Product pills */
+        .product-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 35px 0 20px;
+            justify-content: center;
+        }
+
+        .pill {
+            background: white;
+            border-radius: 60px;
+            padding: 12px 28px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            border: 1px solid rgba(10, 152, 176, 0.35);
+            transition: all 0.3s;
+            cursor: default;
+        }
+        .pill:hover, .pill.highlight {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-color: var(--primary-dark);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(10, 152, 176, 0.4);
+        }
+
+        /* Quality badges */
+        .quality-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .quality-list {
+            flex: 1;
+        }
+
+        .quality-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 60px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+        .quality-badge:hover {
+            transform: translateX(10px);
+            border-color: var(--primary);
+            box-shadow: 0 5px 20px rgba(10, 152, 176, 0.15);
+        }
+        .quality-badge i {
+            color: var(--primary);
+            transition: 0.3s;
+        }
+        .quality-badge:hover i {
+            transform: scale(1.2);
+            color: var(--primary-dark);
+        }
+
+        /* Global Network Section */
+        .global-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .strategic-tagline {
+            font-size: 1.3rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            margin-top: 0.5rem;
+        }
+        
+        .network-logos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .network-logos span {
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            transition: all 0.3s;
+            border: 1px solid rgba(10, 152, 176, 0.25);
+            color: var(--primary-dark);
+        }
+        .network-logos span:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 5px 15px rgba(10, 152, 176, 0.35);
+        }
+
+        .map-placeholder {
+            background: linear-gradient(145deg, #FFFFFF, #F5F9FC);
+            border-radius: 32px;
+            padding: 40px 20px;
+            text-align: center;
+            border: 1px solid rgba(10, 152, 176, 0.25);
+            margin-top: 30px;
+            transition: 0.3s;
+        }
+        .map-placeholder:hover {
+            box-shadow: var(--shadow-glow);
+            border-color: var(--primary);
+        }
+        .map-placeholder i {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* CTA section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1A4A6F 30%, var(--primary) 80%);
+            border-radius: 48px;
+            margin: 40px auto 80px;
+            padding: 70px 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(15, 53, 90, 0.25);
+        }
+        .cta-section h3 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+        .cta-section .btn-primary {
+            background: white;
+            color: var(--primary-dark);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        .cta-section .btn-primary:hover {
+            transform: translateY(-3px);
+            background: white;
+            color: var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid rgba(10, 152, 176, 0.2);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            background: #FFFFFF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 24px; }
+            .hero h1 { font-size: 2.2rem; }
+            section { padding: 55px 0; }
+            .cta-section { padding: 45px 20px; }
+            .strategic-tagline { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h3>Medix</h3>
+            <span>MAMRY Nordic Medix AB</span>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        <div class="nav-links" id="navLinks">
+            <a href="#hero">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#whatwedo">What We Do</a>
+            <a href="#whychooseus">Why Choose Us</a>
+            <a href="#productareas">Products</a>
+            <a href="#quality">Quality</a>
+            <a href="#global">Global Network</a>
+            <a href="#cta" class="nav-cta">Contact Us</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+    <div class="container hero-grid">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-certificate"></i> ✦ Reliability · Quality · Global Network ✦
+            </div>
+            <h1>Medix <br>The trusted commercial face of <span>MAMRY Nordic Medix AB</span></h1>
+            <p>Your strategic partner for medical consumables, healthcare solutions, and B2B supply. We serve hospitals, clinics, distributors, and government tenders with the highest quality standards.</p>
+            <div class="hero-stats">
+                <div class="stat"><span>+18</span> Countries</div>
+                <div class="stat"><span>+250</span> B2B Clients</div>
+                <div class="stat"><span>100%</span> Certified</div>
+            </div>
+            <div style="margin-top: 30px;">
+                <a href="#cta" class="btn-primary">Contact Sales Team <i class="fas fa-arrow-right"></i></a>
+                <a href="#whatwedo" class="btn-outline" style="margin-left: 16px;">Explore Activities</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://placehold.co/600x450/F0F9FF/0A98B0?text=Medix+Global+Medical+Supply" alt="Medix medical supply">
+        </div>
+    </div>
+</section>
+
+<!-- About the Company -->
+<div class="container" id="about">
+    <section>
+        <div class="about-grid">
+            <div class="about-text">
+                <span style="color: var(--primary); font-weight: 700;">✦ About Us ✦</span>
+                <h2>MAMRY Nordic Medix AB<br>Leadership in Healthcare Solutions</h2>
+                <p><strong>Medix</strong> is the commercial face of <strong>MAMRY Nordic Medix AB</strong>, specializing in medical consumables, healthcare solutions, and B2B supply. We target hospitals, clinics, authorized distributors, and government tenders with a reliability and quality-driven approach.</p>
+                <p style="margin-top: 15px;">Leveraging an international supply network (Europe, Middle East, Asia) and full compliance with global quality standards, we ensure supply continuity and complete transparency.</p>
+            </div>
+            <div class="about-info">
+                <div class="info-item"><div class="info-icon"><i class="fas fa-building"></i></div><div><strong>Headquarters</strong><br>Stockholm - Sweden</div></div>
+                <div class="info-item"><div class="info-icon"><i class="fas fa-handshake"></i></div><div><strong>Target Sectors</strong><br>Hospitals · Clinics · Distributors · Government tenders</div></div>
+                <div class="info-item"><div class="info-icon"><i class="fas fa-globe"></i></div><div><strong>International Network</strong><br>Partnerships with certified manufacturers worldwide</div></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- What We Do -->
+<section class="bg-light" id="whatwedo">
+    <div class="container">
+        <div style="text-align: center;"><h2>✦ Our Core Business ✦</h2><div class="section-subtitle">Integrated solutions covering healthcare needs</div></div>
+        <div class="services-grid">
+            <div class="service-card"><div class="service-icon"><i class="fas fa-syringe"></i></div><h3>Medical consumables</h3><p>Syringes, catheters, dressings, gloves, sterilization kits, critical care products.</p></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-hospital-user"></i></div><h3>Healthcare solutions</h3><p>Hospital management, infection control protocols, smart logistics for consumables.</p></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-chart-line"></i></div><h3>B2B supply</h3><p>Wholesale for distribution chains, hospitals, government tenders. Flexible volumes.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<div class="container" id="whychooseus">
+    <section>
+        <div style="text-align: center;"><h2>✦ Why Choose Medix? ✦</h2><div class="section-subtitle">Reliability · Quality · International Network</div></div>
+        <div class="features-grid">
+            <div class="feature"><i class="fas fa-shield-alt"></i><h3>Absolute Reliability</h3><p>On-time delivery, strategic stock, continuous support.</p></div>
+            <div class="feature"><i class="fas fa-microscope"></i><h3>Certified Quality</h3><p>CE, ISO13485 certified, compliant with health regulations.</p></div>
+            <div class="feature"><i class="fas fa-shipping-fast"></i><h3>Global Logistics</h3><p>Sourcing from Europe & Asia to 15+ countries.</p></div>
+            <div class="feature"><i class="fas fa-file-invoice-dollar"></i><h3>Tender Expertise</h3><p>Competitive offers for governments & public hospitals.</p></div>
+        </div>
+    </section>
+</div>
+
+<!-- Product Areas -->
+<section id="productareas">
+    <div class="container" style="text-align: center;">
+        <h2>✦ Key Product Areas ✦</h2>
+        <div class="section-subtitle">Covering hospitals, clinics, distributors</div>
+        <div class="product-pills">
+            <span class="pill highlight">ICU Consumables</span>
+            <span class="pill">Surgical Instruments</span>
+            <span class="pill">Infection Control</span>
+            <span class="pill">IV Nutrition</span>
+            <span class="pill">Rapid Diagnostics</span>
+            <span class="pill">Lab Consumables</span>
+            <span class="pill">Wound Care</span>
+        </div>
+        <p>All products meet highest quality standards with full support for government tenders.</p>
+    </div>
+</section>
+
+<!-- Quality & Documentation -->
+<section class="bg-light" id="quality">
+    <div class="container">
+        <div class="quality-wrapper">
+            <div class="quality-list">
+                <h2>✦ Quality & Documentation ✦<br>The Cornerstone of Trust</h2>
+                <p>Integrated quality management: full traceability, batch documentation, certificates of analysis.</p>
+                <div class="quality-badge"><i class="fas fa-check-circle"></i> ISO 13485:2021 Certified</div>
+                <div class="quality-badge"><i class="fas fa-check-circle"></i> Full Product Documentation (COA, COC)</div>
+                <div class="quality-badge"><i class="fas fa-check-circle"></i> Cold Chain Monitoring + Health Compliance</div>
+                <div class="quality-badge"><i class="fas fa-check-circle"></i> Risk Management per GMP</div>
+            </div>
+            <div style="flex:1; background:white; border-radius:28px; padding:30px; border:1px solid rgba(10,152,176,0.25); box-shadow: var(--shadow-sm);">
+                <i class="fas fa-file-alt" style="font-size:2.8rem; background:linear-gradient(135deg, var(--primary), var(--primary-dark)); -webkit-background-clip:text; background-clip:text; color:transparent;"></i>
+                <h3>Tender Support</h3>
+                <p>Digital documentation package: terms sheets, certificates of origin, quality guarantees.</p>
+                <a href="#cta" style="color:var(--primary); font-weight:600;">Request Quality File →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Global Network Section - Strategic partnerships highlighted -->
+<section id="global">
+    <div class="container" style="text-align:center;">
+        <div class="global-header">
+            <h2>✦ International Supply Network ✦</h2>
+            <div class="strategic-tagline">
+                <i class="fas fa-handshake" style="margin-right: 8px;"></i> Strategic partnerships covering key markets
+            </div>
+            <!-- تم إضافة الـ div التالي كما طلبت بالضبط دون أي تغيير -->
+            <div class="section-subtitle" style="margin-top: 1rem;">Our global footprint ensures reliable delivery & quality assurance</div>
+        </div>
+        <div class="network-logos">
+            <span>🇸🇪 Sweden</span> <span>🇩🇪 Germany</span> <span>🇦🇪 UAE</span> <span>🇸🇦 Saudi Arabia</span>
+            <span>🇪🇬 Egypt</span>  <span>🇮🇳 India</span> <span>🇵🇰 Pakistan</span>
+        </div>
+        <div class="map-placeholder">
+            <i class="fas fa-globe-asia"></i>
+            <p><strong>Logistics hubs:</strong> Stockholm, Dubai, Istanbul – ensuring fast delivery.</p>
+            <p>40+ certified manufacturing partners across Europe, Middle East & Asia.</p>
+            <p style="margin-top: 12px; font-weight: 500; color: var(--primary);">✦ Strategic partnerships that drive healthcare forward ✦</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA with refined palette -->
+<div class="container" id="cta">
+    <div class="cta-section">
+        <h3>✨ Ready to upgrade your medical supply chain? ✨</h3>
+        <p style="margin-bottom:28px;">Contact Medix today for B2B consultation or government tender support.</p>
+        <a href="#" class="btn-primary">Request a Quote →</a>
+        <a href="#" style="margin-left:20px; color:white; text-decoration:underline; font-weight:600;">Tender Sales</a>
+    </div>
+</div>
+
+<footer>
+    <p>© 2025 Medix – MAMRY Nordic Medix AB. Trusted for medical consumables, healthcare solutions & B2B supply.</p>
+    <p><i class="fas fa-envelope"></i> info@medix.se | <i class="fas fa-phone-alt"></i> +46 8 12 34 56</p>
+</footer>
+
+<script>
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    mobileBtn.addEventListener('click', () => navLinks.classList.toggle('show'));
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('show')));
+</script>
+</body>
+</html>

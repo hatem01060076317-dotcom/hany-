@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Programmer CRUD</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="crud">
+        <div class="head">
+            <h1>Little Programmer</h1>
+            <p>PRODUCT MANAGMENT SYSTEM</p>
+        </div>
+
+        <div class="inputs">
+            <input type="text" id="title" placeholder="Enter Product Name">
+
+            <div class="price">
+                <input onkeyup="getTotal()" type="number" id="price" placeholder="Enter Product Price">
+                <span>₺</span>
+                <input onkeyup="getTotal()" type="number" id="taxes" placeholder="Enter Product Taxes">
+                <span>₺</span>
+                <input onkeyup="getTotal()" type="number" id="ads" placeholder="Ads" >
+                <span>₺</span>
+                <input onkeyup="getTotal()" type="number" id="discount" placeholder="Discount">
+                <span>₺</span>
+                <small id="total">00</small>
+            </div>
+            <input type="text" id="count" placeholder="Enter Product Count">
+            <input type="text" id="category" placeholder="Enter Product Category">
+            <button id="submit">Create</button>
+
+        </div>
+
+        <div class="outputs">
+            <div class="searchBlock">
+                <input onkeyup="searchData(this.value)" type="text" id="searchTitle" placeholder="Search By Name">
+                <div class="btnsearch">
+                    <button onclick="getSearchmood(this.id)" id="searchTitle">Search By Name</button>
+                    <div class="space"></div>
+                    <button onclick="getSearchmood(this.id)" id="searchCategory">Search By Category</button>
+                </div>
+            </div>
+
+            <div id="deleteAll">
+                
+            </div>
+            
+
+            <div class="table">
+                <table id="table">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Product Name</th>
+                            <th>Product Price</th>
+                            <th>Product Taxes</th>
+                            <th>Product Ads</th>
+                            <th>Product Discount</th>
+                            <th>Total</th>
+                            <th>Product Category</th>
+                            <th>Update</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody">
+                        
+                        <!-- More rows can be added here dynamically -->
+
+                        
+
+                        
+
+
+
+                    </tbody>
+                </table>
+        </div>
+
+    </div>
+
+
+
+
+
+
+
+<script src="js/main.js"></script>
+</body>
+</html>
